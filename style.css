@@ -1,0 +1,65 @@
+@font-face{font-family:Anton;src:url(assets/Anton.ttf)}
+*{box-sizing:border-box;margin:0}
+:root{--ink:#102f24;--green:#006443;--paper:#faf6e9;--gold:#ffb51b;--gap:clamp(10px,1vw,22px);scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);padding:0 var(--gap);font:bold 1rem Arial,sans-serif}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+button{border:none;background:none;padding:0;text-align:left}
+header,footer,nav,.intro,.row{display:flex;align-items:center;justify-content:space-between}
+header,footer{padding:.55em .4em;font-size:clamp(15px,1.45vw,32px);text-transform:uppercase;letter-spacing:-.04em}
+header{border-bottom:3px solid}
+.logo{font:1.65em/1 Anton;letter-spacing:-.03em}
+nav{gap:3vw;position:absolute;left:50%;transform:translateX(-50%)}
+time:before{content:'';display:inline-block;background:var(--gold);width:.65em;height:.65em;border-radius:50%;margin-right:.4em}
+a:hover{text-decoration:underline;text-underline-offset:.16em}
+h1,h2,h3,strong{font:normal 19vw/1.2 Anton;color:var(--green);letter-spacing:-.028em}
+h1{overflow:hidden}
+h1 span{display:block;width:max-content;transform-origin:left center}
+.intro{font-size:2.35vw;letter-spacing:-.055em;padding:0 .15em .65em}
+.intro a{font-size:.73em;letter-spacing:-.035em}
+#explore{display:grid;grid-template-columns:1.07fr 1fr;grid-template-rows:repeat(2,20vw);gap:var(--gap)}
+.card{position:relative;overflow:hidden;isolation:isolate;border:2px solid var(--ink);display:flex;flex-direction:column;padding:1.35vw;font-size:1.38vw;letter-spacing:-.04em;background:#e1e9ce}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+.card:hover img,.card:focus-visible img{transform:scale(1.06)}
+.card:before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,#e1e9ce 10%,#e1e9ceee 30%,transparent 70%);z-index:-1}
+.card:after{content:'↗';position:absolute;right:1vw;bottom:1vw;background:var(--paper);color:var(--ink);font: bold 2.25vw/1 "DejaVu Sans",Arial;padding:.2em}
+.card:hover:after{background:var(--ink);color:white}
+strong{font-size:5.5vw;line-height:1.12;margin-bottom:.5vw}
+.card:first-child{grid-row:span 2;background:var(--green);color:white}
+.card:first-child:before{background:linear-gradient(#032d28e3,transparent 56%)}
+.card:first-child strong{color:white;font:bold 7.5vw/.93 Arial;letter-spacing:-.08em}
+.card:last-child:before{background:linear-gradient(100deg,var(--gold) 10%,#ffb51be8 31%,transparent 69%)}
+.card:last-child strong{color:var(--ink)}
+section.split{display:grid;grid-template-columns:42% 1fr;border-top:3px solid;margin-top:4vw;padding:3vw .5vw 1vw;gap:1vw}
+h2{font-size:9vw;line-height:1.08}
+p,.row,summary{font-size:clamp(19px,2.15vw,50px);letter-spacing:-.045em;line-height:1.18}
+p+p{margin-top:1em}
+details{border-bottom:2px solid;padding:.9em 0}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';float:right}
+details[open] summary:after{content:'−'}
+details p,dialog p{font:normal clamp(17px,1.4vw,30px)/1.45 Arial;letter-spacing:-.02em;margin:1em 0}
+.map{display:inline-block;background:var(--gold);padding:.8em 1em;text-transform:uppercase}
+footer{margin-top:5vw;border-top:3px solid;padding-block:1em}
+dialog{margin:auto;width:min(92vw,580px);background:var(--paper);color:inherit;border:2px solid;padding:0}
+dialog::backdrop{background:#001b17bb}
+dialog img{width:100%;height:min(32vh,275px);object-fit:cover}
+article{padding:24px}
+h3{font-size:clamp(40px,6vw,68px)}
+#close{position:absolute;top:12px;right:12px;background:var(--paper);font:32px/42px Arial;width:42px;text-align:center}
+@media(max-width:700px){
+header,footer{font-size:12px;padding:.9em 0}
+nav{position:static;transform:none;gap:3vw}
+h1{padding:2vw 0}
+.intro{font-size:3.55vw;padding-bottom:3vw}
+.intro a{font-size:3vw}
+#explore{display:flex;flex-direction:column}
+.card{height:45vw;padding:3vw;font-size:3.4vw}
+.card:first-child{height:80vw}
+strong{font-size:11vw;margin-bottom:1vw}
+.card:first-child strong{font-size:15vw}
+.card:after{font-size:6vw;bottom:2vw;right:2vw}
+section.split{display:block;margin-top:8vw;padding-top:5vw}
+h2{font-size:15vw;margin-bottom:4vw}
+footer{margin-top:10vw}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.card img{transition:none}}
